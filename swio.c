@@ -13,7 +13,7 @@ static inline void swio_send_one() {
     /* 1.0T */ SWIO_PORT &= ~_BV(SWIO_BIT);
     /* 2.0T */ asm("nop"); asm("nop");
     /* 3.0T */ SWIO_PORT |= _BV(SWIO_BIT);
-    /* 4.0T */ SWIO_DDR &= ~SWIO_BIT;
+    /* 4.0T */ SWIO_DDR &= ~_BV(SWIO_BIT);
 }
 
 static inline void swio_send_zero() {
@@ -26,7 +26,7 @@ static inline void swio_send_zero() {
     /* 6.0T */ asm("nop"); asm("nop");
     /* 7.0T */ asm("nop"); asm("nop");
     /* 8.0T */ SWIO_PORT |= _BV(SWIO_BIT);
-    /* 9.0T */ SWIO_DDR &= ~SWIO_BIT;
+    /* 9.0T */ SWIO_DDR &= ~_BV(SWIO_BIT);
 }
 
 static inline char swio_recv_bit() {

@@ -1,9 +1,23 @@
-all: main.elf
+# Arduino Pro Micro (ATmega32U4) build via arduino-cli.
+# The Pro Micro is bootloader-compatible with the Leonardo, so the stock
+# arduino:avr core is enough — no extra board package required.
 
-CFLAGS=-DF_CPU=16000000 -Wall -Wextra -O1 -mmcu=atmega328p
+FQBN ?= arduino:avr:leonardo
+PORT ?= $(shell ls /dev/cu.usbmodem* 2>/dev/null | head -n1)
 
-main.elf: *.c *.h
-	avr-gcc $(CFLAGS) *.c -o main.elf
+all: compile
+
+deps:
+	arduino-cli core update-index
+	arduino-cli core install arduino:avr
+
+compile:
+	arduino-cli compile --fqbn $(FQBN) .
+
+upload: compile
+	arduino-cli upload --fqbn $(FQBN) -p $(PORT) .
 
 clean:
-	rm -f main.elf
+	rm -rf build
+
+.PHONY: all deps compile upload clean
